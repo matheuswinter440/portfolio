@@ -12,6 +12,12 @@
 <style>
   @keyframes wordCycle{from{opacity:0;transform:translateY(0.35em)}to{opacity:1;transform:translateY(0)}}
   @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .brk-mobile{display:none}
+  @media (max-width:480px){
+    .nav-link{display:none}
+    .brk-mobile{display:block}
+    .brk-desktop{display:none}
+  }
 </style>
 </head>
 <body>
@@ -21,9 +27,9 @@
   <nav style="position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(18px,5vw,48px);flex-wrap:wrap;gap:10px 18px;background:oklch(0.97 0.012 85 / .78);backdrop-filter:blur(14px);border-bottom:1px solid oklch(0.9 0.015 80)">
     <a href="#top" style="font-family:'Bricolage Grotesque';font-weight:700;font-size:19px;letter-spacing:-.01em">Matheus Winter</a>
     <div style="display:flex;align-items:center;flex-wrap:wrap;gap:clamp(14px,3vw,30px);font-size:15px;font-weight:600;color:oklch(0.32 0.02 60)">
-      <a href="#work">Work</a>
-      <a href="#process">Process</a>
-      <a href="#about">About</a>
+      <a href="#work" class="nav-link">Work</a>
+      <a href="#process" class="nav-link">Process</a>
+      <a href="#about" class="nav-link">About</a>
       <a href="mailto:winterdyck.matheus@gmail.com" style="background:oklch(0.2 0.02 60);color:oklch(0.97 0.012 85);padding:10px 18px;border-radius:999px">Let's talk</a>
     </div>
   </nav>
@@ -33,7 +39,7 @@
     <div data-glow style="position:absolute;left:0;top:0;width:600px;height:600px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--accent,oklch(0.7 0.19 30)) 0%,transparent 70%);opacity:.16;transform:translate(50vw,300px) translate(-50%,-50%);transition:transform .18s ease-out"></div>
     <div style="position:relative;max-width:1160px;margin:0 auto">
       <h1 style="font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(42px,10vw,104px);line-height:.92;letter-spacing:-.035em;margin:0;max-width:1100px">
-        I build <span data-hero-word style="color:var(--accent,oklch(0.7 0.19 30));display:inline-block">sticky</span><br>products – with real<br>business results.
+        I build <span data-hero-word style="color:var(--accent,oklch(0.7 0.19 30));display:inline-block">sticky</span><br>products – with<br class="brk-mobile"> real <br class="brk-desktop">business results.
       </h1>
       <p style="font-size:21px;line-height:1.5;color:oklch(0.4 0.02 60);max-width:640px;margin:30px 0 0;font-weight:500">
         Part designer, part builder — I turn messy problems into products people actually want to use.
