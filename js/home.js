@@ -175,6 +175,19 @@
     const ch = a.closest('[data-chapter]');
     try { if (ch) sessionStorage.setItem('mw-return', ch.id); } catch (e) {}
   }));
+  /* ---------- Whole work cards are clickable ---------- */
+  // The button stays the real link (keyboard and screen readers use it); a click anywhere else on the card follows it.
+  $$('#ch-insights .panel, #ch-streaks .panel, #ch-heycater .panel, #ch-fleetos .rail > *').forEach(card => {
+    const link = card.closest('[data-chapter]').querySelector('a[href^="work/"]');
+    if (!link) return;
+    card.classList.add('is-link');
+    card.addEventListener('click', e => {
+      if (e.target.closest('a, button, video[controls]')) return;
+      if (String(window.getSelection())) return;
+      if (e.metaKey || e.ctrlKey) { window.open(link.href, '_blank'); return; }
+      link.click();
+    });
+  });
   const returnToCard = () => {
     let id = null;
     try { id = sessionStorage.getItem('mw-return'); sessionStorage.removeItem('mw-return'); } catch (e) {}
@@ -333,16 +346,11 @@
          .fromTo(typed, { n: 0 }, { n: full.length, duration: 0.45, ease: 'none', onUpdate: () => { q.textContent = full.slice(0, Math.round(typed.n)); } }, 0.2)
          .fromTo('[data-send]', { opacity: 0.45, scale: 1 }, { opacity: 1, scale: 1.12, duration: 0.06, ease: 'none' }, 0.66)
          .to('[data-send]', { scale: 1, duration: 0.06, ease: 'none' }, 0.72)
-         .fromTo(front, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'none' }, 0.72)
-         .fromTo('[data-track] li', { opacity: 0.35, x: -8 }, { opacity: 1, x: 0, stagger: 0.12, duration: 0.2, ease: 'none' }, 0.35);
+         .fromTo(front, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'none' }, 0.72);
       });
-      // Streaks: the iterations light up one by one, each value appears once its bar has reached the top
+      // Streaks: the phone and tiles settle into place
       pinGrow('streaks', 1100, t => {
-        t.fromTo('[data-phone]', { y: (i) => [60, 30, -40][i] }, { y: 0, stagger: 0.15, duration: 0.8, ease: 'none' }, 0)
-         .fromTo('[data-bars] i', { scaleY: 0.12 }, { scaleY: 1, stagger: 0.3, duration: 0.4, ease: 'none' }, 0.6);
-        $$('[data-bars] b').forEach((label, i) => {
-          t.fromTo(label, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.12, ease: 'none' }, 0.6 + i * 0.3 + 0.38);
-        });
+        t.fromTo('[data-phone]', { y: (i) => [60, 30, -40][i] }, { y: 0, stagger: 0.15, duration: 0.8, ease: 'none' }, 0);
       });
     } else {
       // Not pinned: simple versions as each card comes into view

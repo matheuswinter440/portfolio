@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI reporting at Shiftmove — Matheus Winter</title>
-<meta name="description" content="A discovery I ran end to end at Shiftmove: usage data, interviews, a business case and a working AI prototype that lets fleet managers ask their data questions in plain language.">
+<meta name="description" content="A discovery I led at Shiftmove: usage data from ~940 companies, interviews, a survey, a business case and a working AI prototype, ending in a green light to build.">
 <meta property="og:image" content="https://matheuswinter440.github.io/portfolio/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,87 +32,245 @@
     <div class="wrap">
       <a class="back" href="../index.html#ch-insights">← All work</a>
       <h1>Reports that answer back</h1>
-      <p class="lead">A discovery I ran on my own, end to end: from usage data and interviews to a business case and a working AI prototype. Next step: engineering evaluates whether the AI is accurate enough to build.</p>
+      <p class="lead">Fleet managers were finishing their Avrios reports in Excel. Over three months I found out why, prototyped an AI fix and got the CTPO's approval to take it further.</p>
     </div>
   </section>
 
   <div class="wrap cs-body">
     <aside class="snap" aria-label="Project snapshot">
       <dl>
-        <div><dt>Company</dt><dd>Shiftmove (Avrios)</dd></div>
-        <div><dt>My role</dt><dd>Product owner and designer, solo</dd></div>
-        <div><dt>Phase</dt><dd>Discovery</dd></div>
-        <div><dt>Status</dt><dd class="num" style="font-size:22px">Ready for tech evaluation</dd><dd style="font-weight:500;font-size:14px">Waiting on engineering capacity</dd></div>
+        <div><dt>Company</dt><dd>Avrios by Shiftmove</dd></div>
+        <div><dt>My role</dt><dd>Product owner and design owner</dd></div>
+        <div><dt>Timeline</dt><dd>Oct – Dec 2026</dd></div>
+        <div><dt>Outcome</dt><dd class="num" style="font-size:22px">Green light</dd><dd style="font-weight:500;font-size:14px">Engineering spike in Q1</dd></div>
       </dl>
-      <ol class="beats" aria-label="On this page"><li><a href="#problem">Problem</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#decision">Decision</a></li><li><a href="#prototype">Prototype</a></li><li><a href="#where-it-stands">Where it stands</a></li></ol>
+      <ol class="beats" aria-label="On this page">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#data">What the data said</a></li>
+        <li><a href="#people">What people said</a></li>
+        <li><a href="#synthesis">Synthesis</a></li>
+        <li><a href="#opportunities">Opportunities</a></li>
+        <li><a href="#hypotheses">Hypotheses</a></li>
+        <li><a href="#business-case">Business case</a></li>
+        <li><a href="#prototype">Prototype</a></li>
+        <li><a href="#role">My role</a></li>
+        <li><a href="#where-it-stands">Where it stands</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+      </ol>
     </aside>
 
     <div>
-      <section class="beat" id="problem" data-beat data-reveal>
-        <h2>Reports only get fleet managers partway</h2>
-        <p>Reports are how fleet managers prove their work to the people who sign off budgets. Avrios gets them partway. The last mile happens outside the product: exports, VLOOKUPs, slides and email.</p>
+      <section class="beat" id="overview" data-beat data-reveal>
+        <p class="label">At a glance</p>
+        <h2>From a vague problem to an approved plan in three months</h2>
+        <div class="grid2">
+          <div class="card"><span class="tag">The problem</span><p>Fleet managers use reports to show their bosses what the fleet costs. Avrios only got them part of the way. They finished every report in Excel, PowerPoint and email.</p></div>
+          <div class="card"><span class="tag">What I did</span><ul><li>Analysed usage across ~940 companies</li><li>About 20 interviews, a survey, and input from CS and Sales</li><li>Framed 3 opportunities and 3 testable hypotheses</li><li>Built the business case</li><li>Prototyped the solution with AI</li><li>Wrote the engineering tech-spike spec</li></ul></div>
+          <div class="card"><span class="tag">The insight</span><p>People come back to reports they've saved: about 60% still use them months later. Only 29% come back to the report builder. The tools exist, but people can't finish a report with them.</p></div>
+          <div class="card fill"><span class="tag">Outcome</span><p>I presented the research and the PRD to the product org, and the CTPO approved the next phase. In Q1, engineering will test whether it can be built and what it would take.</p></div>
+        </div>
+        <div class="process"><b>How I worked</b><span>Gather insights</span><span>Frame opportunities</span><span>Write hypotheses</span><span>Prioritise with a business case</span><span>Prototype</span><span>De-risk with engineering</span></div>
+      </section>
+
+      <section class="beat" id="research" data-beat data-reveal>
+        <p class="label">01 · Gathering insights</p>
+        <h2>Four sources, checked against each other</h2>
+        <p>BI and engineering had no time to spare, so I did the research myself and asked them to review it.</p>
+        <div class="grid2">
+          <div class="card"><div class="stat">~940</div><h3>Product analytics</h3><p>I queried event data in Snowflake for every eligible company over seven months: usage concentration, cohort retention by report type and engagement by fleet size. Data engineers reviewed the analysis.</p><span class="kind">Quantitative · behaviour</span></div>
+          <div class="card"><div class="stat">~20</div><h3>Customer interviews</h3><p>Fleet managers and a fleet service provider walked me through their real monthly and year-end reporting. I collected the files they actually send to their bosses and clients.</p><span class="kind">Qualitative · workflows</span></div>
+          <div class="card"><div class="stat">211</div><h3>Market survey</h3><p>A Shiftmove survey of 211 fleet managers in Germany, Austria and Switzerland on AI and automation, where reporting stood out as the top area for AI help. A reporting survey of our own customers added to it.</p><span class="kind">Quantitative · attitudes</span></div>
+          <div class="card"><div class="stat">CS + Sales</div><h3>Internal frontline</h3><p>Customer Success shared the reports they build by hand every month. Sales shared lost deals and competitor claims. Data engineering showed me the custom reports they maintain for key accounts.</p><span class="kind">Qualitative · cost to serve</span></div>
+        </div>
+      </section>
+
+      <section class="beat" id="data" data-beat data-reveal>
+        <p class="label">What the data said</p>
+        <h2>Large fleets report the most, and saved reports bring people back</h2>
+        <div class="chart-card">
+          <h3>Report use goes up with fleet size</h3>
+          <p class="sub">Median fleet size in vehicles, per reporting-engagement group, ~940 companies</p>
+          <ul class="hbars">
+            <li title="Never used: 40% of companies, median 32 vehicles"><span class="lbl">Never used <span>40%</span></span><i class="bar" style="--w:14%;--o:.45"></i><span class="v">32</span></li>
+            <li title="Not used in 6 months: 31% of companies, median 79 vehicles"><span class="lbl">Not in 6 months <span>31%</span></span><i class="bar" style="--w:35%;--o:.55"></i><span class="v">79</span></li>
+            <li title="Not used last month: 20% of companies, median 129 vehicles"><span class="lbl">Not last month <span>20%</span></span><i class="bar" style="--w:57%;--o:.7"></i><span class="v">129</span></li>
+            <li title="Not used last week: 6% of companies, median 148 vehicles"><span class="lbl">Not last week <span>6%</span></span><i class="bar" style="--w:65%;--o:.8"></i><span class="v">148</span></li>
+            <li title="Active last week: 3% of companies, median 228 vehicles"><span class="lbl">Active last week <span>3%</span></span><i class="bar" style="--w:100%"></i><span class="v">228</span></li>
+          </ul>
+          <div class="minis">
+            <div><b>20% → 87%</b><span>use flexible reports, fleets under 25 vehicles vs 500+</span></div>
+            <div><b>58%</b><span>of flexible-report activity comes from the top 20% of companies</span></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h3>Saved reports keep users, the builder doesn't</h3>
+          <p class="sub">Share of a cohort still active, months after first use</p>
+          <div class="line-chart">
+            <svg viewBox="0 0 700 250" role="img" aria-labelledby="ret-t">
+              <title id="ret-t">Retention after first use. Saved reports fall to about 63% after one month and end near 60% at month six. The report builder falls to about 33% after one month and ends at 29%.</title>
+              <g class="grid"><line x1="40" x2="520" y1="20" y2="20"/><line x1="40" x2="520" y1="70" y2="70"/><line x1="40" x2="520" y1="120" y2="120"/><line x1="40" x2="520" y1="170" y2="170"/><line x1="40" x2="520" y1="220" y2="220"/></g>
+              <g><text x="32" y="24" text-anchor="end">100%</text><text x="32" y="74" text-anchor="end">75%</text><text x="32" y="124" text-anchor="end">50%</text><text x="32" y="174" text-anchor="end">25%</text><text x="32" y="224" text-anchor="end">0</text></g>
+              <g><text x="40" y="242" text-anchor="middle">M0</text><text x="120" y="242" text-anchor="middle">M1</text><text x="200" y="242" text-anchor="middle">M2</text><text x="280" y="242" text-anchor="middle">M3</text><text x="360" y="242" text-anchor="middle">M4</text><text x="440" y="242" text-anchor="middle">M5</text><text x="520" y="242" text-anchor="middle">M6</text></g>
+              <path class="s2" d="M40 20 L120 154 L200 166 L280 174 L360 180 L440 172 L520 162"/>
+              <path class="s1" d="M40 20 L120 94 L200 104 L280 126 L360 120 L440 110 L520 98"/>
+              <rect class="hit" x="500" y="78" width="40" height="40"><title>Saved reports, month 6: about 60%</title></rect>
+              <circle cx="520" cy="98" r="5" fill="#5b3fd1"/>
+              <rect class="hit" x="500" y="142" width="40" height="40"><title>Report builder, month 6: 29%</title></rect>
+              <circle cx="520" cy="162" r="5" fill="#8a857d"/>
+              <text class="end" x="534" y="102">~60% saved reports</text>
+              <text class="end" x="534" y="166">29% report builder</text>
+            </svg>
+          </div>
+          <p class="note">Most of the value comes from re-running saved reports, but many people never get that far. 51% of companies opened the builder only once. I used the interviews to find out whether they got what they needed or gave up.</p>
+        </div>
+        <p class="note">Product analytics, Apr – Oct 2026. Curves rounded from cohort data.</p>
+      </section>
+
+      <section class="beat" id="people" data-beat data-reveal>
+        <p class="label">What people told me</p>
+        <h2>The last step of every report happened outside Avrios</h2>
+        <div class="chart-card">
+          <h3>The workaround I saw in most interviews</h3>
+          <ol class="flow">
+            <li><small>In Avrios</small>Run a standard or flexible report</li>
+            <li><small>Export</small>Several CSVs, monthly snapshots</li>
+            <li><small>Excel</small>VLOOKUPs, macros, Copilot to join</li>
+            <li><small>Slides / BI</small>Rebuild charts for stakeholders</li>
+            <li><small>Email</small>To controlling, directors or clients</li>
+          </ol>
+          <p class="note">Three gaps caused it. You can't <b style="color:var(--ink)">combine</b> vehicles, drivers and costs in one report. There's <b style="color:var(--ink)">no history</b>, so you can't compare months or years. And there's no way to <b style="color:var(--ink)">share</b> a finished result.</p>
+        </div>
         <figure class="quote">
-          <p class="ctx">On the quarterly report their managing directors ask for, kilometres by vehicle and driver:</p>
+          <p class="ctx">A fleet manager at a mid-size company, on the quarterly kilometres-by-vehicle-and-driver report management asks for:</p>
           <blockquote><p class="line">“It took me three hours. It shouldn't take longer than 15 minutes.”</p></blockquote>
           <cite>Fleet manager, customer interview</cite>
         </figure>
+        <div class="grid2">
+          <div class="card"><div class="stat">8–16 h</div><p>a month that Customer Success spends building reports by hand that customers can't make themselves.</p></div>
+          <div class="card"><div class="stat">69%</div><p>of 211 surveyed fleet managers want more AI support in reporting. Sales lost a ~1,500-vehicle prospect who wanted exactly this and built their own BI instead.</p></div>
+        </div>
+      </section>
+
+      <section class="beat" id="synthesis" data-beat data-reveal>
+        <p class="label">02 · Making sense of it</p>
+        <h2>Reports have two audiences</h2>
         <figure>
-          <div class="frame" style="padding:12px"><img src="assets/insights-venn.jpg" alt="Diagram: fleet managers want to be efficient, decision makers want value for money. Reports sit where the two overlap." width="1400" height="827" loading="lazy"></div>
-          <figcaption>Two jobs meet in one report: the fleet manager's and their boss's.</figcaption>
+          <div class="frame" style="padding:12px"><img src="assets/insights-venn.jpg" alt="Diagram: fleet managers want clean data, less manual work and less tool-switching. Decision makers want costs in check and value for money. Reports sit where the two overlap." width="1400" height="827" loading="lazy"></div>
+          <figcaption>Fleet managers want reporting to be quick. Their bosses want proof of value for money. If the report never reaches the boss, the person who signs the renewal never sees what Avrios is worth.</figcaption>
         </figure>
+        <div class="chart-card">
+          <h3>What I got right and wrong, after interviews and in-app tests</h3>
+          <ul class="checks" style="margin-top:16px">
+            <li><span class="tag ok">Supported</span><span>Reporting lacks critical capabilities. Costs stay with the last driver after a vehicle swap, so year-end allocation is manual and high-stakes.</span></li>
+            <li><span class="tag ok">Supported</span><span>Exports are the friction, not the views. Multi-company exports, retired vehicles and column clean-up are where the time goes.</span></li>
+            <li><span class="tag mid">Nuanced</span><span>Demand is higher than current behaviour suggests. Customers would report more if basic fleet statistics existed.</span></li>
+            <li><span class="tag no">Falsified</span><span>“Reporting is painful every day.” The monthly report takes about 15 minutes and standard views are good enough.</span></li>
+            <li><span class="tag no">Falsified</span><span>“Fleet managers want to cut costs but operations get in the way.” In-app tests pointed to operational ease. Saving money is the owner's job.</span></li>
+            <li><span class="tag">New</span><span>Our real competitor is Excel plus Copilot or another AI tool. An AI feature would mostly protect existing revenue, and only then grow it.</span></li>
+          </ul>
+        </div>
       </section>
 
-      <section class="beat" id="evidence" data-beat data-reveal>
-        <h2>I gathered the evidence myself</h2>
-        <p>No research team, no analyst on loan. I combined four sources to find out where reporting breaks and for whom.</p>
-        <div class="balance">
-          <div><b>Usage data</b>Cohort retention for every reporting feature, split by fleet size.</div>
-          <div><b>Interviews</b>Fleet managers, plus customer success and data teams who build reports by hand today.</div>
-          <div><b>Sales signals</b>Deals and renewals where rigid reporting came up as a reason to leave.</div>
+      <section class="beat" id="opportunities" data-beat data-reveal>
+        <p class="label">03 · Opportunities</p>
+        <h2>Three ways to improve reporting, for three groups of customers</h2>
+        <p>Each has its own target group, idea and success metric, so we could pick one and park the others.</p>
+        <div class="grid3">
+          <div class="card focus"><span class="tag">Focus</span><h3>1 · Make reporting stick for large fleets</h3><p><b>Who:</b> power users and enterprise accounts, where most of the revenue is.</p><p><b>Lever:</b> let them finish the whole job inside Avrios: joins, history, outside data, interpretation and sharing.</p><div class="foot">Measure: reporting done without exports, saved-report re-runs, fewer CS report requests</div></div>
+          <div class="card"><h3>2 · Fix the standard-report experience</h3><p><b>Who:</b> almost every eligible customer. Even flexible-report users rely on standard reports.</p><p><b>Lever:</b> make filtering, exporting, sending and re-using consistent across the product.</p><div class="foot">Measure: support requests about standard reports</div></div>
+          <div class="card"><h3>3 · Raise data maturity in small fleets</h3><p><b>Who:</b> smaller fleets that rarely go past operational reporting.</p><p><b>Lever:</b> bring insights to them, for example a monthly recap, and make the step to custom reports smaller.</p><div class="foot">Measure: engagement with insights, then reports they start themselves</div></div>
         </div>
-        <div class="nums">
-          <div><b>~60%</b><span>come back to a saved report the next month</span></div>
-          <div class="hl"><b>~30%</b><span>come back to the report builder</span></div>
-          <div><b>4×</b><span>more large fleets than small ones use custom reports</span></div>
-        </div>
-        <p>People love a report once it exists. Making one is where they drop off, and the bigger the fleet, the bigger the need.</p>
+        <div class="card" style="margin-top:12px"><b>Bonus for the group.</b> Two sister products have the same problem: customers can't get at their data. One shared engine would solve it for all three, and give Sales a reason to sell them together.</div>
       </section>
 
-      <section class="beat" id="decision" data-beat data-reveal data-decide>
-        <h2>Three opportunities, one focus</h2>
-        <div class="balance">
-          <div><b>Finish the job in Avrios</b>Let large fleets combine data, look back in time and share results, without Excel.</div>
-          <div><b>Fix standard reports</b>Smooth out filtering and exports for everyone.</div>
-          <div><b>Nudge small fleets</b>Send a monthly recap to fleets that rarely look at their data.</div>
+      <section class="beat" id="hypotheses" data-beat data-reveal>
+        <p class="label">04 · Hypotheses</p>
+        <h2>One testable hypothesis per opportunity</h2>
+        <p>I wrote down the early signals for each before we started, so we'd know quickly if one wasn't working.</p>
+        <div class="grid3">
+          <div class="card ifthen"><span class="tag">H1 · Stickiness</span><p><b>If</b> users can finish their reporting inside Avrios (combining objects, seeing history, adding outside data, sharing)…</p><p><b>then</b> they'll rely on Avrios reports more often and renew at a higher rate…</p><p><b>because</b> the pain sits in the Excel, export and email work, and moving it in saves hours and makes Avrios harder to replace.</p><div class="foot">Signals: exports avoided, saved-report re-runs, reports shared in-app, connected data sources, CS requests, revenue retention</div></div>
+          <div class="card ifthen"><span class="tag">H2 · Activation</span><p><b>If</b> we send customers who don't use flexible reports a monthly recap of fleet insights…</p><p><b>then</b> more of them will engage with their data regularly, and retention will rise…</p><p><b>because</b> they don't lack a tool. They lack the time and a prompt to look, and value that arrives without effort fits their day.</p><div class="foot">Signals: opens and clicks, subscriptions, drill-downs, reports started, retention against a holdout group</div></div>
+          <div class="card ifthen"><span class="tag">H3 · Group leverage</span><p><b>If</b> we build the reporting foundation so the two sister products can reuse it…</p><p><b>then</b> the group solves data access at a lower total cost and gains a stronger cross-sell argument…</p><p><b>because</b> all three products share the problem, and fleet and telematics data in one place is worth more than three separate tools.</p><div class="foot">Signals: engineering effort shared, cross-sold accounts using multi-product data</div></div>
         </div>
-        <div class="call"><b>The call</b><p>Start with large fleets: they feel the pain most and carry the most revenue. Let them ask in plain language and get a finished answer.</p></div>
-        <p>I also wrote the business case: retention, pricing, win rate and support workload, each modelled with sales and account management.</p>
+      </section>
+
+      <section class="beat" id="business-case" data-beat data-reveal data-decide>
+        <p class="label">05 · Prioritisation and business case</p>
+        <h2>Why large fleets come first</h2>
+        <div class="grid3">
+          <div class="card"><h3>Why this one</h3><ul><li>The top 20% of companies drive 58% of flexible-report activity. They're the largest accounts.</li><li>Their feature requests are already documented, so desirability is low-risk.</li><li>Opportunity 3 waits until BI confirms the link to churn. The early signal: companies that stop using reports churn about 2.7× more.</li></ul></div>
+          <div class="card"><h3>Where the value comes from</h3><p class="mute" style="font-size:14px">I modelled each one with written-down assumptions. The Head of Product &amp; Design challenged them.</p><ul class="levers"><li>Less discounting on Pro and Enterprise <b>Keep</b></li><li>Fewer active report users churning <b>Keep</b></li><li>Higher new-logo win rate <b>Grow</b></li><li>Upsell and cross-sell <b>Grow</b></li><li>Fewer hand-built CS reports <b>Save</b></li></ul></div>
+          <div class="card"><h3>Why now</h3><ul><li><b>Competition:</b> AI reporting comes up in every sales call, and competitors already claim it.</li><li><b>Customers:</b> 72% of surveyed fleets already use or pilot AI, in Excel, without us.</li><li><b>Foundation:</b> ongoing data-ingestion work makes trustworthy answers feasible.</li></ul></div>
+        </div>
+        <div class="balance" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div><b>Route A · AI reporting inside Avrios</b>Ask in natural language, get joined and historical data, an interpretation and a shareable chart.</div>
+          <div><b>Route B · Avrios data in the customer's own AI</b>An MCP connection, so customers can ask their own AI tools about their Avrios data. In the last three interviews, customers told me they already do this by hand: export a CSV, then ask Copilot.</div>
+        </div>
+        <div class="call"><b>The call</b><p>Start with large fleets. We'll probably build both routes. The open question is which comes first.</p></div>
+        <p class="note">Absolute revenue figures withheld for confidentiality.</p>
       </section>
 
       <section class="beat" id="prototype" data-beat data-reveal>
-        <h2>A working prototype, built with AI</h2>
-        <p>Instead of specs, I built the experience myself with Claude so interviewees could react to something real.</p>
-        <figure>
-          <div class="hscroll" tabindex="0" aria-label="Prototype screens, scroll sideways">
-            <div class="frame" style="padding:12px"><img src="assets/insights-ask.jpg" alt="Reports page: a single question box asking what you want to know, with recent queries below" width="1800" height="669" loading="lazy" style="width:min(80vw,720px)"></div>
-            <div class="frame" style="padding:12px"><img src="assets/insights-answer.jpg" alt="An answer in plain language with a chart of under-used pool vehicles, plus save, send and download" width="1400" height="785" loading="lazy" style="width:min(80vw,560px)"></div>
-            <div class="frame" style="padding:12px"><img src="assets/insights-dashboard.jpg" alt="A dashboard built from saved answers: contracts ending, over-mileage cost and cost per cost centre" width="1800" height="669" loading="lazy" style="width:min(80vw,720px)"></div>
-          </div>
-          <figcaption>Ask, get an answer with a recommendation, then save it to a dashboard. Sample data.</figcaption>
+        <p class="label">06 · Solution idea</p>
+        <h2>Every part of the prototype answers a research finding</h2>
+        <p>I built the prototype myself with Claude instead of writing specs, so customers had something real to react to.</p>
+        <div class="proto">
+          <figure><div class="frame"><img src="assets/insights-ask.jpg" alt="Reports page: one question box asking what you want to know, with an attached file and recent queries below" width="1800" height="669" loading="lazy"></div>
+            <div><h3>1 · Ask, and bring your own data</h3><p>Ask in plain language across products. Attach outside files the way you would in a chat.</p><p class="why">← No joins · outside data needed to finish reports</p></div></figure>
+          <figure><div class="frame"><img src="assets/insights-answer.jpg" alt="An answer in plain language with a chart of under-used pool vehicles, plus save, send and download" width="1400" height="785" loading="lazy"></div>
+            <div><h3>2 · Get an answer, with a chart</h3><p>A plain-language takeaway, a chart ready for stakeholders, and Send and Download built in.</p><p class="why">← Charts rebuilt in slides · “users expect insights, not data”</p></div></figure>
+          <figure><div class="frame"><img src="assets/insights-dashboard.jpg" alt="A dashboard built from saved answers: contracts ending, over-mileage cost and cost per cost centre" width="1800" height="669" loading="lazy"></div>
+            <div><h3>3 · Save it and come back</h3><p>Pin any answer to a dashboard that re-runs on live data, with history built in.</p><p class="why">← Saved reports keep ~60% · no month-on-month comparison</p></div></figure>
+        </div>
+        <figure class="quote">
+          <p class="ctx">Early validation, from a fleet manager who was considering a competitor:</p>
+          <blockquote><p class="line">“Intuitive and promising, if the data is accurate.”</p></blockquote>
+          <cite>Accuracy is now the main thing to prove. Prototype shown with sample data.</cite>
         </figure>
       </section>
 
-      <section class="beat" id="where-it-stands" data-beat data-reveal>
-        <h2>Ready for the hard question</h2>
-        <div class="nums">
-          <div><b style="font-size:28px">Done</b><span>Problem, evidence and business case, approved</span></div>
-          <div><b style="font-size:28px">Done</b><span>Prototype and first interviews</span></div>
-          <div class="hl"><b style="font-size:28px">Now</b><span>Engineering evaluates AI accuracy and effort</span></div>
-          <div><b style="font-size:28px">Next</b><span>Scope the first milestone</span></div>
+      <section class="beat" id="role" data-beat data-reveal>
+        <p class="label">07 · Collaboration</p>
+        <h2>I led it, and asked others to check my work</h2>
+        <div class="grid2 stack">
+          <div class="card dark"><span class="tag">What I owned</span><ul><li>Research questions and the data analysis</li><li>Interviews, survey and synthesis</li><li>Opportunity framing and hypotheses</li><li>Business-impact model</li><li>Prototype and solution direction</li><li>Spec for the engineering tech spike</li><li>PRD, presentation and the go decision</li></ul><div class="foot">BI and engineering had no time to spare, so I ran the data analysis myself and had data engineers check it.</div></div>
+          <div class="card"><dl class="people">
+            <div><dt>Head of Product</dt><dd>Together we set the strategic pillars that framed this work: operational efficiency for fleet managers, cost optimisation for owners.</dd></div>
+            <div><dt>Customer Success and Sales</dt><dd>Hand-built report requests, CS hours, lost deals, competitor claims and customers to interview.</dd></div>
+            <div><dt>Data engineers</dt><dd>Checked my usage, retention and concentration analysis before I relied on it.</dd></div>
+            <div><dt>Head of Engineering</dt><dd>Reviewed my tech-spike spec on AI accuracy and effort.</dd></div>
+            <div><dt>Head of Product &amp; Design</dt><dd>Stress-tested the business-impact assumptions.</dd></div>
+            <div><dt>Product org and CTPO</dt><dd>Saw the research and PRD, and approved the next phase.</dd></div>
+          </dl></div>
         </div>
-        <p>Everything a designer and product owner can do alone is done. Whether the AI answers accurately enough, every time, needs engineers to test against real data.</p>
       </section>
 
+      <section class="beat" id="where-it-stands" data-beat data-reveal>
+        <p class="label">08 · Where it stands</p>
+        <h2>Next: engineering tests whether the AI is accurate enough</h2>
+        <ol class="phases">
+          <li class="done"><small>Done</small>1 · Shape</li>
+          <li class="now"><small>Now</small>2 · Define &amp; De-risk</li>
+          <li><small>Next</small>3 · Commit &amp; Build</li>
+          <li><small>Later</small>4 · Rollout &amp; GTM</li>
+          <li><small>Later</small>5 · Learn &amp; Evolve</li>
+        </ol>
+        <div class="grid3">
+          <div class="card"><span class="tag ok">Achieved</span><ul><li>Problem space mapped and quantified</li><li>3 opportunities, 3 hypotheses, 1 focus</li><li>Business-impact estimates reviewed</li><li>Prototype tested with customers</li><li>Green light from the CTPO</li></ul></div>
+          <div class="card"><span class="tag mid">Risks still open</span><ul><li><b>Feasibility:</b> can AI give accurate answers every time, and at what effort?</li><li><b>Viability:</b> may customers' fleet data be processed by LLMs?</li><li><b>Usability:</b> do users already have the mental model from everyday AI tools?</li></ul></div>
+          <div class="card"><span class="tag">How we'll know it works</span><ul><li>Monthly active users running and re-running questions</li><li>Dashboards created and revisited</li><li>Reports shared or scheduled from Avrios</li><li>Fewer exports, a sign of less after-work</li><li>Answer feedback and NPS</li></ul></div>
+        </div>
+      </section>
+
+      <section class="beat" id="reflection" data-beat data-reveal>
+        <p class="label">09 · Reflection</p>
+        <h2>What I learned</h2>
+        <div class="grid2">
+          <div class="card"><h3>AI let me do the work of a small team</h3><p>I ran the data analysis, synthesis, business case and prototype mostly alone, using AI tools. I only needed short check-ins with experts in BI and product to make sure I got it right.</p></div>
+          <div class="card"><h3>Keep listening until the last interview</h3><p>I didn't plan to look at an MCP connection. It came up on its own in the last three interviews, when customers said they already use their own AI to finish reports in Excel. That moved it up our list.</p></div>
+        </div>
+      </section>
     </div>
   </div>
 

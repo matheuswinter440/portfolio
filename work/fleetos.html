@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FleetOS at Shiftmove — Matheus Winter</title>
-<meta name="description" content="FleetOS: a 12-month vision to turn a fleet record-keeping tool into an assistant that takes busywork off fleet managers' hands. Prototyped in hours, now in testing.">
+<meta name="description" content="FleetOS: a 12-month vision to turn a fleet record-keeping tool into an assistant that takes busywork off fleet managers' hands. Prototyped in hours, now Shiftmove's strategy for 2027.">
 <meta property="og:image" content="https://matheuswinter440.github.io/portfolio/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
     <div class="wrap">
       <a class="back" href="../index.html#ch-fleetos">← All work</a>
       <h1>Less busywork for fleet managers</h1>
-      <p class="lead">A vision to turn a record-keeping tool into an assistant that takes the busywork off fleet managers' hands. In progress.</p>
+      <p class="lead">Avrios stores a fleet's records. FleetOS is our plan for a product that also does some of the thinking. It started in a workshop and is now Shiftmove's strategy for 2027.</p>
     </div>
   </section>
 
@@ -40,63 +40,135 @@
     <aside class="snap" aria-label="Project snapshot">
       <dl>
         <div><dt>Company</dt><dd>Shiftmove (Avrios)</dd></div>
-        <div><dt>My role</dt><dd>Senior Product Designer</dd></div>
-        <div><dt>Platform</dt><dd>Web, B2B SaaS</dd></div>
-        <div><dt>Status</dt><dd class="num" style="font-size:22px">Testing now</dd><dd style="font-weight:500;font-size:14px">7 fleet managers, moderated interviews</dd></div>
+        <div><dt>My role</dt><dd>Lead Product Designer</dd></div>
+        <div><dt>Team</dt><dd>Product and design team</dd></div>
+        <div><dt>Timeline</dt><dd>Summer 2026</dd></div>
+        <div><dt>Outcome</dt><dd class="num" style="font-size:22px">2027 strategy</dd><dd style="font-weight:500;font-size:14px">Backed by product and go-to-market</dd></div>
       </dl>
-      <ol class="beats" aria-label="On this page"><li><a href="#problem">Problem</a></li><li><a href="#decision">Decision</a></li><li><a href="#build">Build</a></li><li><a href="#where-it-stands">Where it stands</a></li><li><a href="#learning-so-far">Learning so far</a></li></ol>
+      <ol class="beats" aria-label="On this page">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#pains">Pain points</a></li>
+        <li><a href="#idea">The idea</a></li>
+        <li><a href="#prototype">Prototype</a></li>
+        <li><a href="#testing">Testing</a></li>
+        <li><a href="#where-it-stands">Where it stands</a></li>
+        <li><a href="#role">My role</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+      </ol>
     </aside>
 
     <div>
-      <section class="beat" id="problem" data-beat data-reveal>
-        
-        <h2>Fleet managers carry an enormous mental load</h2>
-        <p>Keeping mileage accurate, uploading endless documents, handling driver and supplier communication, all while overseeing assets worth millions. The job asks them to think of everything, all the time.</p>
-        <p>Avrios digitised that work well. The opportunity now is to go from a system of records to a system that acts on the manager's behalf.</p>
+      <section class="beat" id="overview" data-beat data-reveal>
+        <p class="label">At a glance</p>
+        <h2>From a workshop idea to next year's strategy</h2>
+        <div class="grid2">
+          <div class="card"><span class="tag">The problem</span><p>Fleet managers spend hours keeping their data clean. They struggle to report on their fleet and to keep track of what needs doing.</p></div>
+          <div class="card"><span class="tag">What I did</span><ul><li>Built an opportunity solution tree from months of research</li><li>Shaped the FleetOS idea with the product and design team</li><li>Built a working prototype with Claude</li><li>Ran a card-sorting study on trust in AI with 8 customers</li></ul></div>
+          <div class="card"><span class="tag">The insight</span><p>Every customer was happy to let AI handle small tasks. But each one drew the line in a different place, so the product has to adapt.</p></div>
+          <div class="card fill"><span class="tag">Outcome</span><p>Product and go-to-market leaders backed it. FleetOS is now Shiftmove's strategy for 2027, and we're building it one piece at a time.</p></div>
+        </div>
+      </section>
+
+      <section class="beat" id="research" data-beat data-reveal>
+        <p class="label">01 · Research</p>
+        <h2>Months of customer research behind it</h2>
+        <p>The project started in a workshop about the future of Avrios. I collected what we already knew into one opportunity map.</p>
+        <div class="grid2">
+          <div class="card"><div class="stat">~15</div><h3>Customer interviews</h3><p>Interviews with fleet managers over several months. The pain points on the map came from these.</p><span class="kind">Qualitative · workflows</span></div>
+          <div class="card"><div class="stat">CS</div><h3>Customer Success</h3><p>What the CS team hears from fleet managers every day.</p><span class="kind">Qualitative · frontline</span></div>
+          <div class="card"><div class="stat">Tickets</div><h3>Support tickets</h3><p>Which problems customers write in about most often.</p><span class="kind">Quantitative · volume</span></div>
+          <div class="card"><div class="stat">Market</div><h3>Competitor analysis</h3><p>What other fleet tools offer today.</p><span class="kind">Market · positioning</span></div>
+        </div>
+        <p>I owned the opportunity solution tree. It connects our business goal to customer problems, and each problem to possible solutions. It showed us what FleetOS had to solve, and why.</p>
+      </section>
+
+      <section class="beat" id="pains" data-beat data-reveal>
+        <p class="label">02 · Pain points</p>
+        <h2>Three problems kept coming up</h2>
+        <div class="grid3">
+          <div class="card"><span class="tag">1</span><h3>Keeping data clean</h3><p>Keeping data in Avrios up to date is slow, manual work.</p></div>
+          <div class="card"><span class="tag">2</span><h3>Reporting upwards</h3><p>Fleet managers find it hard to show their bosses how the fleet is doing.</p></div>
+          <div class="card"><span class="tag">3</span><h3>Keeping track</h3><p>It's hard to keep on top of everything that needs doing.</p></div>
+        </div>
+        <figure class="quote">
+          <p class="ctx">What fleet managers said about the manual data work:</p>
+          <blockquote><p class="line">“AI should help with that.”</p></blockquote>
+          <cite>Fleet manager, customer interview</cite>
+        </figure>
         <figure>
           <div class="hscroll" tabindex="0" aria-label="Avrios today, scroll sideways">
             <div class="frame" style="padding:12px"><img src="assets/fleetos-avrios-dashboard.jpg" alt="Avrios fleet performance dashboard today" width="1600" height="1057" loading="lazy" style="width:min(80vw,620px)"></div>
             <div class="frame" style="padding:12px"><img src="assets/fleetos-avrios-vehicles.jpg" alt="Avrios vehicles list today" width="1600" height="1057" loading="lazy" style="width:min(80vw,620px)"></div>
           </div>
-          <figcaption>The product today: a strong system of records.</figcaption>
+          <figcaption>Avrios today stores the records. The fleet manager still does the thinking.</figcaption>
         </figure>
       </section>
 
-      <section class="beat" id="decision" data-beat data-reveal data-decide>
-        
-        <h2>Prototype first, test principles</h2>
-        <div class="balance">
-          <div><b>Understand</b>Insights, data and a full opportunity map across the fleet manager's day.</div>
-          <div><b>Show, don't tell</b>A vision deck is easy to nod along to, and hard to react to.</div>
-          <div><b>Test what matters</b>Validate the underlying principles before polishing any screens.</div>
+      <section class="beat" id="idea" data-beat data-reveal>
+        <p class="label">03 · The idea</p>
+        <h2>A system that thinks for you</h2>
+        <p>FleetOS is a fleet expert and an assistant in one. It takes care of busywork and tells you what needs attention.</p>
+        <div class="grid2">
+          <div class="card"><h3>The assistant</h3><p>Reads documents and files them away, so nobody has to type data in by hand.</p></div>
+          <div class="card"><h3>The expert</h3><p>Spots trends in the fleet's data and turns them into to-dos.</p></div>
         </div>
-        <div class="call"><b>The call</b><p>No Figma yet. Go straight to a working prototype built with Claude, and test principles, not pixels.</p></div>
       </section>
 
-      <section class="beat" id="build" data-beat data-reveal>
-        
+      <section class="beat" id="prototype" data-beat data-reveal data-decide>
+        <p class="label">04 · Prototype</p>
         <h2>A working prototype in about two hours</h2>
+        <div class="balance">
+          <div><b>Something to react to</b>People nod along to a vision deck. A prototype gets real reactions.</div>
+          <div><b>Faster</b>Claude did most of the building, using our own design system.</div>
+          <div><b>Test the idea first</b>Check the principles before polishing screens.</div>
+        </div>
+        <div class="call"><b>The call</b><p>Skip Figma and build a working prototype with Claude.</p></div>
         <figure>
           <video class="vid" src="assets/fleetos-prototype-walkthrough.mp4" controls preload="metadata" playsinline></video>
           <figcaption>Walkthrough of the FleetOS prototype.</figcaption>
         </figure>
       </section>
 
+      <section class="beat" id="testing" data-beat data-reveal>
+        <p class="label">05 · Testing</p>
+        <h2>How much will customers let AI do?</h2>
+        <p>Our biggest question was about trust. I ran card-sorting interviews with 8 customers. Each one sorted tasks into two piles: what AI could do on its own, and what they'd want to check first.</p>
+        <div class="grid2">
+          <div class="card"><div class="stat">8 of 8</div><p>customers were happy to let AI handle small, low-risk tasks.</p></div>
+          <div class="card"><div class="stat">No two alike</div><p>Each customer drew the line between "AI can do it" and "ask me first" in a different place.</p></div>
+        </div>
+        <div class="call"><b>What it means</b><p>Each customer should decide how much FleetOS does for them.</p></div>
+      </section>
+
       <section class="beat" id="where-it-stands" data-beat data-reveal>
-        
-        <h2>From vision to a first shippable iteration</h2>
-        <div class="nums">
-          <div><b style="font-size:28px">Done</b><span>Understand and prototype</span></div>
-          <div class="hl"><b style="font-size:28px">Now</b><span>Testing with 7 fleet managers</span></div>
-          <div><b style="font-size:28px">Next</b><span>Converge on the 12-month vision</span></div>
-          <div><b style="font-size:28px">Then</b><span>Break it down and ship v1</span></div>
+        <p class="label">06 · Where it stands</p>
+        <h2>Now the product strategy for 2027</h2>
+        <ol class="phases" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+          <li class="done"><small>Done</small>Research and opportunity map</li>
+          <li class="done"><small>Done</small>Prototype and trust testing</li>
+          <li class="done"><small>Done</small>Buy-in from product and GTM</li>
+          <li class="now"><small>Now</small>Building it piece by piece</li>
+        </ol>
+        <p>Product and go-to-market leaders backed the vision. We're now building it one part at a time.</p>
+      </section>
+
+      <section class="beat" id="role" data-beat data-reveal>
+        <p class="label">07 · My role</p>
+        <h2>I led the design and framed the problem</h2>
+        <div class="grid2 stack">
+          <div class="card dark"><span class="tag">What I owned</span><ul><li>The opportunity solution tree that framed the problem and the solution</li><li>The FleetOS concept and prototype</li><li>The trust study with customers</li></ul></div>
+          <div class="card"><p style="margin:0">I worked with the wider product and design team.</p></div>
         </div>
       </section>
 
-      <section class="beat" id="learning-so-far" data-beat data-reveal>
-        
-        <h2>A 2-hour prototype beats a 15-slide deck</h2>
-        <p>Once the interviews validate the principles, Figma comes back in, to take the direction into high-fidelity detail.</p>
+      <section class="beat" id="reflection" data-beat data-reveal>
+        <p class="label">08 · Reflection</p>
+        <h2>What I learned</h2>
+        <div class="grid2">
+          <div class="card"><h3>Trust in AI takes time</h3><p>Everyone is still learning how far to trust AI. Products should let people start small and hand over more when they're ready.</p></div>
+          <div class="card"><h3>Prototyping keeps changing</h3><p>This project ran in summer 2026. By winter, I'd stopped prototyping in Figma. I now build in Claude, sometimes Claude Code, and use Figma mostly for handoff. Even that may change.</p></div>
+        </div>
       </section>
     </div>
   </div>

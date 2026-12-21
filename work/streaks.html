@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Streaks at Babbel — Matheus Winter</title>
-<meta name="description" content="How Matheus Winter designed Babbel's streaks and shipped them in four iterations: +7% D1–3 retention year over year.">
+<meta name="description" content="How Matheus Winter designed Babbel's streaks and shipped them in four iterations: +7% early retention (days 1–3) year over year.">
 <meta property="og:image" content="https://matheuswinter440.github.io/portfolio/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
     <div class="wrap">
       <a class="back" href="../index.html#ch-streaks">← All work</a>
       <h1>Fanning the flame with streaks</h1>
-      <p class="lead">It's hard to keep learning when you could be scrolling TikTok. By leveraging loss aversion, we helped Babbel learners reach their goals.</p>
+      <p class="lead">It's hard to keep learning when you could be scrolling TikTok. We built streaks for Babbel in four releases and raised early retention by 7%.</p>
     </div>
   </section>
 
@@ -41,34 +41,72 @@
       <dl>
         <div><dt>Company</dt><dd>Babbel</dd></div>
         <div><dt>My role</dt><dd>Product Designer</dd></div>
-        <div><dt>Platform</dt><dd>Mobile app</dd></div>
-        <div><dt>Outcome</dt><dd class="num">+7%</dd><dd style="font-weight:500;font-size:14px">D1–3 retention YoY</dd></div>
+        <div><dt>Team</dt><dd>PM, PMM, engineering manager</dd></div>
+        <div><dt>Timeline</dt><dd>MVP in 6 weeks, then a year of iterations</dd></div>
+        <div><dt>Outcome</dt><dd class="num">+7%</dd><dd style="font-weight:500;font-size:14px">Early retention, year over year</dd></div>
       </dl>
-      <ol class="beats" aria-label="On this page"><li><a href="#problem">Problem</a></li><li><a href="#decision">Decision</a></li><li><a href="#build">Build</a></li><li><a href="#proof">Proof</a></li><li><a href="#learning">Learning</a></li></ol>
+      <ol class="beats" aria-label="On this page">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#insight">Insight</a></li>
+        <li><a href="#decision">Decision</a></li>
+        <li><a href="#iterations">Iterations</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#role">My role</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+      </ol>
     </aside>
 
     <div>
-      <section class="beat" id="problem" data-beat data-reveal>
-        
-        <h2>Learners couldn't see whether they were keeping up</h2>
-        <p>Consistency is what makes a language stick, but users couldn't tell whether they'd been consistent or needed to pick up the pace. And streaks were already a well-known pattern in language learning, so copying one wasn't going to feel like Babbel.</p>
+      <section class="beat" id="overview" data-beat data-reveal>
+        <p class="label">At a glance</p>
+        <h2>We took a proven idea and made it fit our learners</h2>
+        <div class="grid2">
+          <div class="card"><span class="tag">The problem</span><p>Babbel needed better retention. Learning a language takes regular practice, but learners couldn't see whether they were keeping up.</p></div>
+          <div class="card"><span class="tag">What I did</span><ul><li>Studied habit-forming apps like Noom, Duolingo and Strava</li><li>Used interviews to shape a Babbel version of streaks</li><li>Designed the MVP, shipped in 6 weeks</li><li>Designed three more iterations over a year</li><li>Helped set the scope of each one</li></ul></div>
+          <div class="card"><span class="tag">The insight</span><p>Babbel learners don't want to study every day. A streak that punishes a day off would drive them away.</p></div>
+          <div class="card fill"><span class="tag">Outcome</span><p>Every iteration raised retention. Together they lifted early retention (days 1–3) by 7% year over year.</p></div>
+        </div>
+        <div class="process"><b>How we worked</b><span>Study what works elsewhere</span><span>Ship the smallest version</span><span>Measure</span><span>Add the next layer</span></div>
+      </section>
+
+      <section class="beat" id="research" data-beat data-reveal>
+        <p class="label">01 · Research</p>
+        <h2>We looked at apps that are good at habits</h2>
+        <p>The business goal was clear: more learners coming back. Streaks already worked well for this in other apps, so we started there.</p>
+        <div class="grid2">
+          <div class="card"><h3>Competitor analysis</h3><p>We studied habit-forming apps inside and outside language learning, including Noom, Duolingo and Strava. We looked at how each one rewards coming back, and what happens when you miss a day.</p><span class="kind">What works elsewhere</span></div>
+          <div class="card"><h3>User interviews</h3><p>We asked Babbel learners how learning fits into their week, and how they felt about streaks in other apps.</p><span class="kind">What fits our learners</span></div>
+        </div>
+      </section>
+
+      <section class="beat" id="insight" data-beat data-reveal>
+        <p class="label">02 · Insight</p>
+        <h2>Our learners don't want to learn every day</h2>
+        <p>Many interviewees said they'd been burnt by guilt-trip reminders in other apps. Duolingo's owl came up again and again. For them, language learning isn't an everyday thing.</p>
+        <p>A strict daily streak would have punished the people we wanted to keep.</p>
       </section>
 
       <section class="beat" id="decision" data-beat data-reveal data-decide>
-        
+        <p class="label">03 · Decision</p>
         <h2>Three things to balance</h2>
         <div class="balance">
           <div><b>Show consistency</b>Make it obvious when you've kept going, and when you need to pick up the pace.</div>
-          <div><b>Make streaks ours</b>How could we "Babbelize" streaks for our learners' needs?</div>
-          <div><b>Validate quickly</b>See positive signals before investing many sprints into the solution.</div>
+          <div><b>Make it fit Babbel</b>Keep the motivation of a streak without the guilt.</div>
+          <div><b>Learn fast</b>See positive signals before spending many sprints on it.</div>
         </div>
-        <div class="call"><b>The call</b><p>Ship a minimal streak first, then layer on motion, colour and reminders as the numbers prove out.</p></div>
+        <div class="call"><b>The call</b><p>Ship a minimal streak in 6 weeks, then add one layer at a time, once the last one showed results.</p></div>
       </section>
 
-      <section class="beat" id="build" data-beat data-reveal>
-        
-        <h2>From MVP to full feature</h2>
-        <p>We shipped a minimal streak first. Later iterations layered on motion, colour and reminders, each one only once the numbers from the previous one proved out.</p>
+      <section class="beat" id="iterations" data-beat data-reveal>
+        <p class="label">04 · Iterations</p>
+        <h2>Four releases over a year</h2>
+        <div class="grid2">
+          <div class="card"><span class="tag">1 · MVP</span><h3>A simple streak counter</h3><p>The smallest version that could tell us whether streaks move retention at all.</p></div>
+          <div class="card"><span class="tag">2 · Visibility</span><h3>Streak status after every lesson</h3><p>Learners see their streak at the end of each lesson, plus an updated calendar of the days they learned.</p></div>
+          <div class="card"><span class="tag">3 · Freezes</span><h3>Two days off a week, built in</h3><p>By default, learners get two days off each week without losing their streak. It's less punishing, and it matches how our learners study and how Babbel talks to them.</p></div>
+          <div class="card"><span class="tag">4 · Challenges</span><h3>Streak challenges</h3><p>Learners pick a 7, 14 or 21-day challenge, which gives them a goal to work toward.</p></div>
+        </div>
         <figure>
           <div class="hscroll" tabindex="0" aria-label="Streaks screens, scroll sideways">
             <div class="frame"><img src="assets/crops/streak-p1.png" alt="Streak screen: You're on a 4-day streak, with a monthly calendar" width="152" height="336" style="width:190px"></div>
@@ -84,23 +122,30 @@
         </figure>
       </section>
 
-      <section class="beat" id="proof" data-beat data-reveal>
-        
-        <h2>The biggest retention gain Babbel ever saw</h2>
-        <p>Each iteration lifted retention again.</p>
-        <div class="nums">
-          <div><b>+3.1%</b><span>Iteration 1</span></div>
-          <div><b>+1.8%</b><span>Iteration 2</span></div>
-          <div><b>+1.4%</b><span>Iteration 3</span></div>
-          <div><b>+3.5%</b><span>Iteration 4</span></div>
-          <div class="hl"><b data-count="7" data-prefix="+" data-suffix="%">+7%</b><span>D1–3 retention year over year</span></div>
+      <section class="beat" id="results" data-beat data-reveal>
+        <p class="label">05 · Results</p>
+        <h2>The biggest retention gain Babbel had seen</h2>
+        <div class="nums" style="grid-template-columns:minmax(0,320px)">
+          <div class="hl"><b data-count="7" data-prefix="+" data-suffix="%">+7%</b><span>Early retention (days 1–3), year over year</span></div>
         </div>
       </section>
 
-      <section class="beat" id="learning" data-beat data-reveal>
-        
-        <h2>Small, proven layers beat a big launch</h2>
-        <p>Shipping the smallest useful streak gave us a signal fast, and every layer after that had to earn its place with numbers.</p>
+      <section class="beat" id="role" data-beat data-reveal>
+        <p class="label">06 · My role</p>
+        <h2>I owned the design, and helped shape every release</h2>
+        <div class="grid2 stack">
+          <div class="card dark"><span class="tag">What I owned</span><ul><li>The solution: flows, screens, motion and colour</li><li>Turning research into a Babbel version of streaks</li><li>Defining the scope of each iteration, with the PM</li></ul></div>
+          <div class="card"><p style="margin:0">I worked with a product manager, a product marketing manager and an engineering manager. The MVP shipped in 6 weeks, and we kept iterating for a year.</p></div>
+        </div>
+      </section>
+
+      <section class="beat" id="reflection" data-beat data-reveal>
+        <p class="label">07 · Reflection</p>
+        <h2>What I learned</h2>
+        <div class="grid2">
+          <div class="card"><h3>Build, measure, learn works</h3><p>Shipping a small streak first gave us data within weeks. We only added the next layer once the numbers backed the last one.</p></div>
+          <div class="card"><h3>It's fine to copy what works</h3><p>Streaks weren't our idea. They worked because we adapted them to how our learners study.</p></div>
+        </div>
       </section>
     </div>
   </div>
