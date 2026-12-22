@@ -177,7 +177,7 @@
   }));
   /* ---------- Whole work cards are clickable ---------- */
   // The button stays the real link (keyboard and screen readers use it); a click anywhere else on the card follows it.
-  $$('#ch-insights .panel, #ch-streaks .panel, #ch-heycater .panel, #ch-fleetos .rail > *').forEach(card => {
+  $$('#ch-insights .panel, #ch-streaks .panel, #ch-heycater .panel, #ch-ai .panel, #ch-fleetos .rail > *').forEach(card => {
     const link = card.closest('[data-chapter]').querySelector('a[href^="work/"]');
     if (!link) return;
     card.classList.add('is-link');
@@ -216,7 +216,7 @@
   const offset = () => $('.nav').offsetHeight; // 0 on desktop, where the side navigation replaces the top bar
   const mm = gsap.matchMedia();
 
-  mm.add({ motion: '(prefers-reduced-motion: no-preference)', desk: '(min-width: 861px) and (min-height: 760px)' }, ctx => {
+  mm.add({ motion: '(prefers-reduced-motion: no-preference)', desk: '(min-width: 861px) and (min-height: 600px)' }, ctx => {
     const { motion, desk } = ctx.conditions;
     if (!motion) return;
 
@@ -333,6 +333,57 @@
       return t.fromTo(path, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, ease: 'none', duration: 0.9 }, 0.3);
     };
 
+    // AI visual language: the card starts empty apart from the AI sparkle. Scrolling spins it faster
+    // and faster until it bursts, and the real card (copy, badges, wash) comes out of the explosion.
+    const aiScene = () => {
+      const stage = $('[data-pin="ai"]');
+      const panel = $('[data-ai-panel]', stage);
+      const core = $('[data-core]', stage);
+      const bits = $$('[data-bit]', stage);
+      const content = $('[data-ai-content]', stage);
+      const copyBits = $$('.copy > *', content);
+      const chips = $$('[data-chip]', stage);
+      const rows = $$('[data-row]', stage);
+      const mess = $('[data-mess]', stage);
+      // Distance from each badge to the middle of the card, so the badges fly out of the sparkle
+      const toCore = (el, axis) => {
+        const p = panel.getBoundingClientRect(), r = el.getBoundingClientRect();
+        return axis === 'x' ? (p.left + p.width / 2) - (r.left + r.width / 2) : (p.top + p.height / 2) - (r.top + r.height / 2);
+      };
+      gsap.set($('[data-burst]', stage), { autoAlpha: 1 });
+      // Spin-up follows the scroll. It fills the first ~45% of the pinned stretch; the rest just holds.
+      const spin = gsap.timeline({ paused: true });
+      spin.fromTo(core, { rotation: 0, scale: 1 }, { rotation: 1440, scale: 1.5, ease: 'power3.in', duration: 1 }, 0)
+          .to({}, { duration: 1.2 });
+      // The burst plays on its own clock once the spin is done, so it always finishes,
+      // however slowly someone scrolls. Scrolling back up past the point rewinds it.
+      const burst = gsap.timeline({ paused: true });
+      burst.fromTo(copyBits, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, ease: 'power2.out', duration: 0.45, stagger: 0.06 }, 0.3)
+           .fromTo(rows, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, ease: 'power2.out', duration: 0.35, stagger: 0.06 }, 0.35)
+           .fromTo(chips, { x: (i, el) => toCore(el, 'x'), y: (i, el) => toCore(el, 'y'), scale: 0, autoAlpha: 0 },
+             { x: 0, y: 0, scale: 1, autoAlpha: 1, ease: 'back.out(1.4)', duration: 0.55 }, 0.05)
+           .fromTo(mess, { '--wash': '0%', backgroundColor: 'rgba(243,243,246,0)' }, { '--wash': '75%', backgroundColor: 'rgba(243,243,246,1)', ease: 'power2.out', duration: 0.5 }, 0.05)
+           .to(core, { scale: 5, autoAlpha: 0, ease: 'power2.out', duration: 0.25 }, 0)
+           .fromTo(bits, { x: 0, y: 0, scale: 0.4, rotation: 0, autoAlpha: 1 },
+             { x: i => Math.cos(i / bits.length * Math.PI * 2) * (260 + (i % 3) * 90), y: i => Math.sin(i / bits.length * Math.PI * 2) * (170 + (i % 3) * 60),
+               scale: i => 0.6 + (i % 3) * 0.35, rotation: i => (i % 2 ? 1 : -1) * 180, autoAlpha: 0, ease: 'power2.out', duration: 0.6 }, 0);
+      const AT = 1 / 2.2; // where the spin ends
+      let burst_on = false;
+      ScrollTrigger.create(Object.assign(
+        desk
+          ? { id: 'pin-ai', trigger: stage, start: () => stage.offsetHeight < innerHeight - 40 ? 'center center' : 'top ' + (offset() + 8), end: '+=900', pin: true }
+          : { trigger: stage, start: 'top 80%', end: 'center 40%' },
+        {
+          invalidateOnRefresh: true,
+          onUpdate: self => {
+            gsap.to(spin, { progress: self.progress, duration: 0.4, ease: 'power1.out', overwrite: true });
+            if (!burst_on && self.progress >= AT * 0.97) { burst_on = true; burst.timeScale(1).play(); }
+            else if (burst_on && self.progress < AT * 0.85) { burst_on = false; burst.timeScale(1.8).reverse(); }
+          }
+        }
+      ));
+    };
+
     if (desk) {
       // AI reporting: the screens settle into place, then the steps tick off one by one
       pinGrow('insights', 900, t => {
@@ -348,6 +399,7 @@
          .to('[data-send]', { scale: 1, duration: 0.06, ease: 'none' }, 0.72)
          .fromTo(front, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'none' }, 0.72);
       });
+      aiScene();
       // Streaks: the phone and tiles settle into place
       pinGrow('streaks', 1100, t => {
         t.fromTo('[data-phone]', { y: (i) => [60, 30, -40][i] }, { y: 0, stagger: 0.15, duration: 0.8, ease: 'none' }, 0);
@@ -355,6 +407,7 @@
     } else {
       // Not pinned: simple versions as each card comes into view
       gsap.fromTo('[data-ins]', { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.12, ease: 'none', scrollTrigger: { trigger: '#ch-insights', start: 'top 85%', end: 'top 35%', scrub: 1 } });
+      aiScene();
       drawChart(gsap.timeline({ scrollTrigger: { trigger: '[data-chart]', start: 'top 85%', end: 'top 35%', scrub: 1 } }));
     }
 
@@ -392,7 +445,7 @@
   // Without pinning (phones or reduced motion), highlight the step in the middle of the screen
   if ('IntersectionObserver' in window) {
     const stepIO = new IntersectionObserver(entries => {
-      if (window.gsap && matchMedia('(min-width: 861px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)').matches) return;
+      if (window.gsap && matchMedia('(min-width: 861px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)').matches) return;
       entries.forEach(e => { if (e.isIntersecting) setStep(steps.indexOf(e.target), false); });
     }, { rootMargin: '-45% 0px -50% 0px' });
     steps.forEach(s => stepIO.observe(s));

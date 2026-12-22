@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purple means AI: a visual language for AI at Avrios — Matheus Winter</title>
+<meta name="description" content="AI was turning up all over Avrios, and it looked different each time. I gave it one visual language, then built it into our Storybook with coding agents and human review.">
+<meta property="og:image" content="https://matheuswinter440.github.io/portfolio/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="From idea to impact, and every step between. Matheus Winter, Senior Product Designer, with screens from AI reporting, Streaks and a catering marketplace.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ee">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%A7%A1</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body style="--c:var(--ai)">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sp" viewBox="0 0 16 16"><path d="M8 1.6C8.55 5.5 10.5 7.45 14.4 8 10.5 8.55 8.55 10.5 8 14.4 7.45 10.5 5.5 8.55 1.6 8 5.5 7.45 7.45 5.5 8 1.6Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></symbol>
+  <symbol id="gem" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 7 6 4h4.5L13 7l-4.75 6.5Z"/><path d="M3.5 7H13M6 4l2.25 9.5L10.5 4"/><path d="M13.5 1v2.6M12.2 2.3h2.6M2.2 11.6v2.6M.9 12.9h2.6"/></g></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="../index.html">Matheus Winter</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="../index.html#work">Work</a></li>
+    <li><a href="../index.html#contact">Contact</a></li>
+  </ul></nav>
+</header>
+
+<main id="main">
+  <section class="cs-hero">
+    <div class="wrap">
+      <a class="back" href="../index.html#ch-ai">← All work</a>
+      <h1>Purple means AI</h1>
+      <p class="lead">AI was turning up all over Avrios, and it looked different each time. I gave it one visual language, then built it into our Storybook with coding agents and human review.</p>
+
+    </div>
+  </section>
+
+  <div class="wrap cs-body">
+    <aside class="snap" aria-label="Project snapshot">
+      <dl>
+        <div><dt>Company</dt><dd>Avrios by Shiftmove</dd></div>
+        <div><dt>My role</dt><dd>Senior Product Designer</dd></div>
+        <div><dt>Scope</dt><dd>Audit, visual language, tokens, components</dd></div>
+        <div><dt>Timeline</dt><dd>Summer 2026</dd></div>
+        <div><dt>Outcome</dt><dd class="num" style="font-size:22px">In Storybook</dd></div>
+      </dl>
+      <ol class="beats" aria-label="On this page">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#decision">Decision</a></li>
+        <li><a href="#system">The system</a></li>
+        <li><a href="#in-action">In action</a></li>
+        <li><a href="#storybook">Role</a></li>
+        <li><a href="#learning">Learning</a></li>
+      </ol>
+    </aside>
+
+    <div>
+      <section class="beat" id="overview" data-beat data-reveal>
+        <p class="label">At a glance</p>
+        <h2>One way to mark AI, ready for many more features</h2>
+        <div class="grid2">
+          <div class="card"><span class="tag">The problem</span><p>We have to mark everything that uses AI. Our product did it in four different ways, and many more AI features were on the way. Without one system, every new feature would add another.</p></div>
+          <div class="card"><span class="tag">What I did</span><ul><li>Audited every place we marked something as AI</li><li>Reserved purple for AI and moved promotion to teal</li><li>Defined four levels of intensity, one icon and one text colour</li><li>Wrote the rules for coding agents and built the components in Storybook</li></ul></div>
+          <div class="card"><span class="tag">The insight</span><p>The question isn't “is this AI?” but “how much attention does it deserve on this screen?”</p></div>
+          <div class="card fill"><span class="tag">Outcome</span><p>One visual language for AI, with tokens and components in Storybook. New features use it straight away, and adoption has been great.</p></div>
+        </div>
+      </section>
+
+      <section class="beat" id="problem" data-beat data-reveal>
+        <p class="label">01 · Problem</p>
+        <h2>Same meaning, different look</h2>
+        <p>Fleet managers need to know which values came from a person and which from AI. While designing <a href="fleetos.html">FleetOS</a>, I audited every place we marked something as AI and found four different ways of doing it. With lots of new AI features coming, that mess would only grow.</p>
+        <div class="grid3">
+          <div class="card"><span class="tag">1</span><h3>Different icons</h3><p>Each feature picked its own icon for AI, so there was no single symbol people could learn.</p></div>
+          <div class="card"><span class="tag">2</span><h3>Different colours</h3><p>Sometimes our primary brand colour, sometimes grey. Both read as ordinary interface, so the AI signal got lost.</p></div>
+          <div class="card"><span class="tag">3</span><h3>Always loud</h3><p>Every marker shouted, as if it needed attention right away, even when AI was only a side note.</p></div>
+        </div>
+      </section>
+
+      <section class="beat" id="decision" data-beat data-reveal>
+        <p class="label">02 · Decision</p>
+        <h2>How I landed on the design</h2>
+        <p>I worked through the options with AI assistance and made the calls myself. Each choice had to fit our brand and work where most of our product lives: forms and tables.</p>
+        <div class="grid3 why">
+          <div class="card">
+            <div class="demo ui"><span class="field">B-MW 215</span><span class="ai-ibtn"><svg class="spark"><use href="#sp"/></svg></span></div>
+            <h3>An icon to recognise</h3>
+            <p>Colour alone is easy to miss. An icon gives people one thing to learn and spot everywhere.</p>
+          </div>
+          <div class="card">
+            <div class="demo ui sym"><svg class="spark"><use href="#sp"/></svg></div>
+            <h3>A single sparkle</h3>
+            <p>It has the symmetry we strive for as a brand. And it's small and calm enough to sit next to a form field or inside a table cell.</p>
+          </div>
+          <div class="card">
+            <div class="demo grad" aria-hidden="true"></div>
+            <h3>A purple gradient</h3>
+            <p>The colours come from our palette. The gradient adds movement, so the colour feels dynamic instead of flat.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-h">Purple already had another job</h3>
+        <p>Our trial badge, upgrade marker and “Coming soon” label were purple too. On one screen, you couldn't tell “AI wrote this” from “you don't own this yet”. AI marking appears in every module and has to be trusted at a glance. Promotion lives in a handful of places, so it was the cheaper one to move.</p>
+        <div class="call"><b>The call</b><p>Reserve purple for AI and move promotion to teal.</p></div>
+
+        <div class="swap ui">
+          <div class="row">
+            <div class="side"><span class="when">Before</span><span class="p-old flat"><svg class="spark"><use href="#gem"/></svg>Logbook</span><p>An upgrade marker that looks like an AI feature.</p></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="side"><span class="when">After</span><span class="p-new line"><svg class="spark"><use href="#gem"/></svg>Logbook</span><p>Same shape, new colour. It no longer borrows from AI.</p></div>
+          </div>
+          <div class="row">
+            <div class="side"><span class="when">Before</span><span class="p-old flat">14 days left in trial</span><p>The most-seen purple in the app, on a commercial message.</p></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="side"><span class="when">After</span><span class="p-new">14 days left in trial</span><p>Teal, with dark text that's easy to read.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="beat" id="system" data-beat data-reveal>
+        <p class="label">03 · The system</p>
+        <h2>One signal, four intensities</h2>
+        <p>A badge on every row of a 50-row table is noise. So each level matches how much attention AI deserves in that spot.</p>
+        <div class="levels">
+          <div class="level">
+            <div><span class="n">Level 1</span><h3>Inline mention</h3><p>AI is a side note to what someone is scanning. Purple text, with no icon on purpose.</p><div class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
+            <div class="ui-card ui"><div class="ui-row"><div><b>Oil change</b><small>B-MW 215</small></div><div style="text-align:right">Jul 1, 2026<small class="ai-text">Changed by AI</small></div></div></div>
+          </div>
+          <div class="level">
+            <div><span class="n">Level 2</span><h3>Badge</h3><p>AI is the point of this field, and someone has to decide whether to keep the value. The default when unsure.</p><div class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+            <div class="ui-card ui"><small class="ui-sub" style="display:flex;gap:8px;align-items:center">License plate <span class="ai-badge"><svg class="spark"><use href="#sp"/></svg>AI</span></small><b style="display:block;margin-top:6px;font-size:16px">B-MW 215</b></div>
+          </div>
+          <div class="level">
+            <div><span class="n">Level 3</span><h3>Icon tile</h3><p>Everything in this card or panel came from AI. The documents inside stay neutral grey.</p><div class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+            <div class="ui-card ui" style="display:flex;gap:12px;align-items:center"><span class="ai-tile"><svg class="spark"><use href="#sp"/></svg></span><div><b>3 contracts ready to apply</b><span class="ui-sub">Read from uploaded leasing documents</span></div></div>
+          </div>
+          <div class="level">
+            <div><span class="n">Level 4</span><h3>Full surface</h3><p>The whole app is in an AI state, such as a large import. One per screen at most, or the gradient stops meaning anything.</p><div class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+            <div class="ui"><div class="ai-surface"><span class="spin" aria-hidden="true"></span>AI is processing 45 documents</div></div>
+          </div>
+        </div>
+        <div class="icons">
+          <div class="card"><span class="sizes" aria-hidden="true"><svg class="spark" style="width:14px;height:14px"><use href="#sp"/></svg><svg class="spark" style="width:20px;height:20px"><use href="#sp"/></svg><svg class="spark" style="width:28px;height:28px"><use href="#sp"/></svg></span><div><h3>AI touched this</h3><p>One sparkle at every size. No wands, robots or star clusters.</p></div></div>
+          <div class="card"><span class="sizes" aria-hidden="true"><span class="spin"></span><span class="spin" style="width:26px;height:26px"></span></span><div><h3>AI is working on this</h3><p>The spinner replaces the sparkle until there's a result.</p></div></div>
+        </div>
+        <div class="tokens">
+          <div><i style="background:var(--ai-grad)"></i><b>AI/gradient</b></div>
+          <div><i style="background:var(--ai-grad-subtle)"></i><b>AI/gradient-subtle</b></div>
+        </div>
+        <p class="note">The two gradient tokens. Pink to lavender keeps AI apart from our brand blue.</p>
+        <h3 class="sub-h">One purple that reads on everything</h3>
+        <p>I deepened the text purple until a single colour worked on every background we use. Designers and developers never have to swap shades. The pale fills are too subtle to mark a region on their own, so they always come with a border, a label or text.</p>
+        <div class="contrast">
+          <div style="background:#fff"><b><span data-count="9.7">9.7</span><small>:1</small></b><span class="lbl">White</span></div>
+          <div style="background:var(--app)"><b><span data-count="8.7">8.7</span><small>:1</small></b><span class="lbl">App background</span></div>
+          <div style="background:var(--ai-badge)"><b><span data-count="8.8">8.8</span><small>:1</small></b><span class="lbl">Badge fill</span></div>
+          <div style="background:var(--ai-tile)"><b><span data-count="7.3">7.3</span><small>:1</small></b><span class="lbl">Tile and bar fill</span></div>
+        </div>
+        <div class="scale" style="--aa:21.4" role="img" aria-label="All four values sit well above the 4.5 to 1 minimum">
+          <i class="aa" style="left:21.4%"></i><i style="left:34.8%"></i><i style="left:41.4%"></i><i style="left:41.9%"></i><i style="left:46.2%"></i>
+        </div>
+        <div class="scale-key"><span>1:1</span><span>AA minimum 4.5:1</span><span>21:1</span></div>
+        <p class="note">Contrast of the AI text colour on each background. The accessibility minimum for body text (WCAG AA) is 4.5 to 1.</p>
+            </section>
+
+      <section class="beat" id="in-action" data-beat data-reveal>
+        <p class="label">04 · In action</p>
+        <h2>Adding a vehicle with AI</h2>
+        <p>Reading a registration certificate can take up to 10 seconds. A progress bar would have been a guess, so the loader names each step instead. If the job runs long, the last step stays put rather than starting over and looking stuck.</p>
+        <figure>
+          <video class="vid" src="assets/ai-new-vehicle-flow.mp4" muted loop playsinline preload="metadata" aria-label="Adding a vehicle in Avrios: AI reads the registration certificate, then fills in the form. Each field it read gets a sparkle button with the tooltip “Read out by AI”." data-autoplay style="aspect-ratio:1280/696;background:#fff"></video>
+          <figcaption>AI reads the registration certificate and fills in the form. Every field it read gets the sparkle, with a tooltip that says so in words.</figcaption>
+        </figure>
+      </section>
+
+      <section class="beat" id="storybook" data-beat data-reveal>
+        <p class="label">05 · Role</p>
+        <h2>From guideline to Storybook, with agents</h2>
+        <p>A guideline only helps if people and tools follow it. More of our interface is now built with coding agents, so I wrote the visual language for them too. It's a reusable instruction file, called a skill, with the rules, the tokens and worked examples. Agents then built the components in Storybook, and people reviewed them.</p>
+        <ol class="relay">
+          <li><span class="who">Me</span><h3>Decide</h3><p>What purple means, the four levels, and the exceptions.</p></li>
+          <li><span class="who">Me</span><h3>Write it down</h3><p>Rules, tokens and examples an agent can apply without guessing.</p></li>
+          <li><span class="who agent">Coding agent</span><h3>Build</h3><p>Components made from the tokens, tested against a written checklist.</p></li>
+          <li><span class="who review">Human review</span><h3>Judge</h3><p>People check the result before it counts as done.</p></li>
+        </ol>
+        <div class="grid2">
+          <div class="card"><h3>Checks an agent can run itself</h3>
+            <ul class="ticks">
+              <li>No brand blue anywhere in the component files</li>
+              <li>No transparent or mixed colours, only approved shades</li>
+              <li>The last loading step holds until the answer arrives</li>
+              <li>With motion off, the step names still update</li>
+            </ul>
+          </div>
+          <div class="card"><h3>Mistakes that show themselves</h3>
+<pre class="code"><span class="c">/* Yes: a missing token is obvious */</span>
+<span class="ok">color: var(--ai-on-surface-default);</span>
+
+<span class="c">/* No: a missing token turns blue */</span>
+<span class="no">color: var(--ai-on-surface-default,
+           var(--av-primary));</span></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="beat" id="learning" data-beat data-reveal>
+        <p class="label">06 · Learning</p>
+        <h2>What I learned</h2>
+        <div class="grid3">
+          <div class="card"><h3>Agentic coding works</h3><p>This was my first real project built with coding agents, and it went well. Writing rules precise enough for an agent also made them clearer for my colleagues.</p></div>
+          <div class="card"><h3>Adoption has been great</h3><p>Teams picked up the visual language quickly once it was in Storybook.</p></div>
+          <div class="card"><h3>People and agents need teaching</h3><p>Having a system isn't enough. Both humans and agents need more guidance on when to use which level, and that's the next step.</p></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap"><a class="next" href="fleetos.html"><span>Where this started</span><strong>FleetOS at Shiftmove →</strong></a></div>
+</main>
+
+<script src="../js/site.js" defer></script>
+<script data-goatcounter="https://matheus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
